@@ -169,11 +169,13 @@ export default function Hero() {
         {/* Description */}
         <motion.p
           variants={fadeUpVariant}
-          className="text-[1.02rem] md:text-[1.1rem] text-[var(--text-secondary)] leading-[1.7] mb-9 max-w-[640px] mx-auto"
+          className="text-[1.02rem] md:text-[1.1rem] text-[var(--text-secondary)] leading-[1.7] mb-9 max-w-[660px] mx-auto"
         >
-          B.Tech CSE student (3rd year, 2024–2028) at United Institute of
-          Technology, Prayagraj, India — building full-stack web apps and APIs
-          with Next.js, React, Node.js, PostgreSQL, and Firebase.
+          Learned the web by trying to break it first — spending time in
+          cybersecurity and red-teaming probing OWASP flaws, traffic, and auth
+          flows. That mindset followed me into full-stack engineering: building
+          systems that stay solid under pressure, from DevAI and PathSync
+          Learning in Prayagraj to 21 merged open-source patches in Wikimedia.
         </motion.p>
 
         {/* CTA Buttons */}
