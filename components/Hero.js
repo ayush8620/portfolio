@@ -1,31 +1,7 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { FaDownload, FaArrowRight } from "react-icons/fa";
-
-// Typewriter hook
-function useTypewriter(text, speed = 80, delay = 800) {
-  const [displayText, setDisplayText] = useState("");
-  const [started, setStarted] = useState(false);
-
-  useEffect(() => {
-    const timeout = setTimeout(() => setStarted(true), delay);
-    return () => clearTimeout(timeout);
-  }, [delay]);
-
-  useEffect(() => {
-    if (!started) return;
-    if (displayText.length >= text.length) return;
-
-    const timer = setTimeout(() => {
-      setDisplayText(text.slice(0, displayText.length + 1));
-    }, speed);
-
-    return () => clearTimeout(timer);
-  }, [displayText, started, text, speed]);
-
-  return displayText;
-}
+import { FaDownload, FaArrowRight, FaGithub, FaLinkedin } from "react-icons/fa";
 
 // Floating particles
 function FloatingParticles() {
@@ -91,7 +67,6 @@ const fadeUpVariant = {
 export default function Hero() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
-  const roleText = useTypewriter("Full Stack Developer", 70, 1000);
 
   return (
     <section
@@ -167,65 +142,56 @@ export default function Hero() {
         </motion.div>
 
         {/* Greeting */}
-        <motion.h3
+        <motion.p
           variants={fadeUpVariant}
-          className="text-[1.1rem] text-[var(--text-secondary)] mb-2 font-[500] tracking-[3px] uppercase"
+          className="text-[0.95rem] md:text-[1.05rem] text-[var(--text-secondary)] mb-2 font-[600] tracking-[0.2em] uppercase"
         >
           Hi, I am
-        </motion.h3>
+        </motion.p>
 
         {/* Name */}
         <motion.h1
           variants={fadeUpVariant}
-          className="text-[clamp(2.4rem,8vw,5rem)] font-[800] leading-[1.1] mb-3"
+          className="text-[clamp(2.5rem,7.5vw,4.75rem)] font-[800] leading-[1.1] mb-3 tracking-tight flex flex-wrap items-center justify-center gap-x-[0.28em]"
         >
-          Ayush{" "}
+          <span className="text-[var(--text-primary)]">Ayush</span>
           <span className="text-gradient">Yadav</span>
         </motion.h1>
 
-        {/* Typewriter role */}
+        {/* Role */}
         <motion.h2
           variants={fadeUpVariant}
-          className="text-[clamp(1.2rem,4vw,2.2rem)] font-[700] mb-6 h-[1.4em]"
+          className="text-[clamp(1.25rem,3.5vw,2rem)] font-[700] mb-5 text-[var(--accent-text)]"
         >
-          <span className="text-gradient">
-            {roleText}
-            <motion.span
-              className="inline-block w-[3px] h-[1em] bg-[var(--accent-primary)] ml-1 align-middle rounded-sm"
-              animate={{ opacity: [1, 1, 0, 0, 1] }}
-              transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-            />
-          </span>
+          Full Stack Developer
         </motion.h2>
 
         {/* Description */}
         <motion.p
           variants={fadeUpVariant}
-          className="text-[1.05rem] md:text-[1.1rem] text-[var(--text-secondary)] leading-[1.7] mb-10 max-w-[580px] mx-auto"
+          className="text-[1.02rem] md:text-[1.1rem] text-[var(--text-secondary)] leading-[1.7] mb-9 max-w-[640px] mx-auto"
         >
-          Full Stack Developer skilled in Next.js, React.js, Node.js, PostgreSQL
-          and Firebase with a cybersecurity background, building secure and
-          scalable web applications end to end.
+          B.Tech CSE student (3rd year, 2024–2028) at United Institute of
+          Technology, Prayagraj, India — building full-stack web apps and APIs
+          with Next.js, React, Node.js, PostgreSQL, and Firebase.
         </motion.p>
 
         {/* CTA Buttons */}
         <motion.div
           variants={fadeUpVariant}
-          className="flex flex-col sm:flex-row gap-4 justify-center"
+          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
         >
           {/* Primary CTA */}
           <motion.a
             href="#projects"
-            className="relative flex items-center justify-center gap-2.5 py-3.5 px-8 rounded-full font-[600] text-[0.95rem] text-white cursor-pointer overflow-hidden group"
+            className="relative flex items-center justify-center gap-2.5 py-3.5 px-8 rounded-full font-[600] text-[0.95rem] text-white cursor-pointer overflow-hidden group shadow-md"
             style={{ background: "var(--accent-gradient)" }}
-            whileHover={{ scale: 1.04, y: -2 }}
+            whileHover={{ scale: 1.03, y: -2 }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: "spring", stiffness: 400, damping: 17 }}
           >
-            {/* Hover glow effect */}
-            <span className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 shadow-[0_0_30px_rgba(59,130,246,0.5),_0_0_60px_rgba(139,92,246,0.3)]" />
             <span className="relative z-[1] flex items-center gap-2.5">
-              View Work
+              View Projects
               <FaArrowRight className="text-sm transition-transform duration-300 group-hover:translate-x-1" />
             </span>
           </motion.a>
@@ -234,18 +200,44 @@ export default function Hero() {
           <motion.a
             href="https://drive.google.com/file/d/1PvFTaEKRuJAiC7oCimgvWrY7q727AOeo/view?usp=sharing"
             target="_blank"
-            className="relative flex items-center justify-center gap-2.5 py-3.5 px-8 rounded-full font-[600] text-[0.95rem] text-[var(--text-primary)] border border-[var(--border-color)] cursor-pointer overflow-hidden group bg-transparent hover:border-[var(--accent-primary)]"
-            whileHover={{ scale: 1.04, y: -2 }}
+            rel="noopener noreferrer"
+            className="relative flex items-center justify-center gap-2.5 py-3.5 px-8 rounded-full font-[600] text-[0.95rem] text-[var(--text-primary)] border border-[var(--border-color)] bg-[var(--bg-surface)] cursor-pointer overflow-hidden group hover:border-[var(--accent-primary)] transition-colors"
+            whileHover={{ scale: 1.03, y: -2 }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: "spring", stiffness: 400, damping: 17 }}
           >
-            {/* Subtle hover background fill */}
-            <span className="absolute inset-0 rounded-full bg-[var(--accent-primary)] opacity-0 group-hover:opacity-[0.06] transition-opacity duration-500" />
             <span className="relative z-[1] flex items-center gap-2.5">
               Resume
               <FaDownload className="text-sm transition-transform duration-300 group-hover:translate-y-[2px]" />
             </span>
           </motion.a>
+        </motion.div>
+
+        {/* Social Links */}
+        <motion.div
+          variants={fadeUpVariant}
+          className="mt-7 flex items-center justify-center gap-3"
+        >
+          <a
+            href="https://github.com/ayush8620"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium text-[var(--text-primary)] bg-[var(--bg-surface)] border border-[var(--border-color)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-text)] transition-colors"
+          >
+            <FaGithub className="w-4 h-4" />
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/ayush-yadav-6a0525320/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium text-[var(--text-primary)] bg-[var(--bg-surface)] border border-[var(--border-color)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-text)] transition-colors"
+          >
+            <FaLinkedin className="w-4 h-4" />
+            LinkedIn
+          </a>
         </motion.div>
 
 

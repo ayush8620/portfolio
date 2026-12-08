@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
@@ -7,14 +8,15 @@
     --text-primary: #0f172a;
     --text-secondary: #475569;
 
-    --accent-primary: #3b82f6;
-    --accent-secondary: #8b5cf6;
-    --accent-tertiary: #06b6d4;
-    --accent-gradient: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    --accent-primary: #2563eb;
+    --accent-text: #1d4ed8;
+    --accent-secondary: #7c3aed;
+    --accent-tertiary: #0891b2;
+    --accent-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
 
-    --border-color: rgba(0, 0, 0, 0.1);
-    --glass-bg: rgba(255, 255, 255, 0.7);
-    --glass-border: rgba(0, 0, 0, 0.08);
+    --border-color: rgba(15, 23, 42, 0.12);
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(15, 23, 42, 0.09);
 
     --font-inter: 'Inter', sans-serif;
     --transition-normal: 0.3s ease-in-out;
@@ -23,22 +25,27 @@
     --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
     --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
     --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.12);
-    --shadow-glow: 0 0 30px rgba(59, 130, 246, 0.15);
+    --shadow-glow: 0 0 30px rgba(37, 99, 235, 0.15);
   }
 
   .dark {
-    --bg-color: #050505;
-    --bg-surface: #0c0c0c;
-    --text-primary: #f0f0f0;
-    --text-secondary: #8a8a8a;
-    --border-color: rgba(255, 255, 255, 0.06);
-    --glass-bg: rgba(14, 14, 14, 0.65);
-    --glass-border: rgba(255, 255, 255, 0.04);
+    --bg-color: #07090f;
+    --bg-surface: #0f131d;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --accent-primary: #60a5fa;
+    --accent-text: #93c5fd;
+    --accent-secondary: #a78bfa;
+    --accent-tertiary: #22d3ee;
+    --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    --border-color: rgba(255, 255, 255, 0.12);
+    --glass-bg: rgba(15, 19, 29, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.09);
 
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
-    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
     --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
-    --shadow-glow: 0 0 30px rgba(59, 130, 246, 0.2);
+    --shadow-glow: 0 0 30px rgba(59, 130, 246, 0.22);
   }
 
   * {

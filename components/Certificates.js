@@ -209,7 +209,7 @@ function CertificateCard({ cert, idx }) {
         transformPerspective: 800,
         transformStyle: "preserve-3d",
       }}
-      className="relative rounded-[16px] overflow-hidden flex flex-col group cursor-pointer"
+      className="relative rounded-[16px] overflow-hidden flex flex-col h-full group cursor-pointer"
     >
       {/* ── Animated gradient border glow ── */}
       <motion.div
@@ -336,7 +336,7 @@ export default function Certificates() {
   }, []);
 
   return (
-    <section id="certificates" ref={sectionRef} className="py-[7rem] px-[5%] relative min-h-screen overflow-hidden">
+    <section id="certificates" ref={sectionRef} className="py-20 md:py-28 px-[5%] relative overflow-hidden">
       
       {/* ── Ambient glows ── */}
       <motion.div
@@ -370,14 +370,14 @@ export default function Certificates() {
             <motion.span
               className="inline-flex items-center gap-[6px] text-[0.8rem] font-[600] tracking-[0.15em] uppercase px-[14px] py-[6px] rounded-full border"
               style={{
-                color: "var(--accent-primary)",
-                borderColor: "rgba(59,130,246,0.25)",
-                background: "rgba(59,130,246,0.06)",
+                color: "var(--accent-text)",
+                borderColor: "var(--border-color)",
+                background: "var(--glass-bg)",
               }}
-              whileHover={{ scale: 1.05, borderColor: "rgba(59,130,246,0.5)" }}
+              whileHover={{ scale: 1.05, borderColor: "var(--accent-primary)" }}
               transition={{ type: "spring", stiffness: 400, damping: 20 }}
             >
-              <Award size={13} /> Achievements
+              <Award size={13} /> Certificates
             </motion.span>
           </motion.div>
 
@@ -419,10 +419,10 @@ export default function Certificates() {
               onClick={handleToggle}
               className="group/btn relative inline-flex items-center gap-[10px] px-[2.2rem] py-[0.9rem] rounded-full font-[600] text-[0.95rem] tracking-wide cursor-pointer outline-none overflow-hidden"
               style={{
-                background: "linear-gradient(135deg, rgba(59,130,246,0.1), rgba(139,92,246,0.1))",
-                color: "var(--accent-primary)",
-                border: "1px solid rgba(59,130,246,0.2)",
-                boxShadow: "0 4px 25px rgba(59,130,246,0.06)",
+                background: "var(--bg-surface)",
+                color: "var(--accent-text)",
+                border: "1px solid var(--border-color)",
+                boxShadow: "var(--shadow-sm)",
               }}
               whileHover={{
                 y: -3,

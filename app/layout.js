@@ -8,7 +8,8 @@ const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "600", "
 
 export const metadata = {
   title: "Ayush Yadav | Full Stack Developer",
-  description: "Portfolio of Ayush Yadav, a Full Stack Developer skilled in JavaScript, React.js, Firebase, and Cybersecurity.",
+  description:
+    "Portfolio of Ayush Yadav, a Full Stack Developer and B.Tech CSE student in Prayagraj, India building web apps and APIs with Next.js, React, Node.js, PostgreSQL, and Firebase.",
 };
 
 export default function RootLayout({ children }) {

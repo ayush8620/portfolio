@@ -65,7 +65,7 @@ function TimelineCard({ exp, index }) {
             <h3 className="text-xl md:text-2xl font-bold text-[var(--text-primary)] mb-1.5 tracking-tight">
               {exp.role}
             </h3>
-            <h4 className="text-base md:text-lg text-[var(--accent-secondary)] font-semibold mb-4">
+            <h4 className="text-base md:text-lg text-[var(--accent-text)] font-semibold mb-4">
               {exp.company}
             </h4>
             <div className="inline-flex items-center gap-2 text-[var(--text-secondary)] text-sm mb-5 bg-[rgba(59,130,246,0.08)] py-1.5 px-4 rounded-full border border-[rgba(59,130,246,0.15)]">
@@ -137,7 +137,7 @@ export default function Experience() {
     <section
       id="experience"
       ref={sectionRef}
-      className="py-24 md:py-32 px-[5%] min-h-screen relative overflow-hidden"
+      className="py-20 md:py-28 px-[5%] relative overflow-hidden"
     >
       {/* Subtle ambient glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(59,130,246,0.04)_0%,transparent_70%)] pointer-events-none" />
@@ -152,8 +152,8 @@ export default function Experience() {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[var(--border-color)] bg-[var(--glass-bg)] backdrop-blur-sm mb-5"
           >
             <Briefcase className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
-            <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[var(--text-secondary)]">
-              Career
+            <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[var(--accent-text)]">
+              Experience
             </span>
           </motion.div>
           <motion.h2
@@ -170,7 +170,7 @@ export default function Experience() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-[var(--text-secondary)] text-base md:text-lg mt-4 max-w-lg mx-auto"
           >
-            My professional journey and the roles that shaped my skills.
+            Internships in full-stack web development and media production.
           </motion.p>
         </div>
 

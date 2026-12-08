@@ -294,7 +294,7 @@ const HACK_STAGES = [
       "  │                                 │",
       "  │ NAME:   Ayush Yadav             │",
       "  │ ROLE:   Full Stack Developer    │",
-      "  │ LOCATION: Allahabad, India      │",
+      "  │ LOCATION: Prayagraj, India      │",
       "  │ STATUS: Open to Opportunities   │",
       "  │                                 │",
       "  │ ◆ SKILLS DECRYPTED:            │",

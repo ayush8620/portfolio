@@ -3,13 +3,13 @@ import { useState, useEffect } from "react";
 import { useTheme } from "next-themes";
 import { FaMoon, FaSun } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
-import CoffeeButton from "@/components/CoffeeButton";
 
 const navLinks = [
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
-  { href: "#certificates", label: "Certificates" },
+  { href: "#open-source", label: "Open Source" },
   { href: "#skills", label: "Skills" },
+  { href: "#certificates", label: "Certificates" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -27,25 +27,48 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Active section detection via IntersectionObserver
+  // Active section detection via deterministic scroll position
   useEffect(() => {
     const sectionIds = navLinks.map((l) => l.href.replace("#", ""));
-    const observers = [];
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) setActiveSection(`#${id}`);
-        },
-        { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
-      );
-      observer.observe(el);
-      observers.push(observer);
-    });
+    const updateActiveSection = () => {
+      if (window.scrollY < 120) {
+        setActiveSection("");
+        return;
+      }
 
-    return () => observers.forEach((o) => o.disconnect());
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 24;
+      if (atBottom) {
+        setActiveSection(`#${sectionIds[sectionIds.length - 1]}`);
+        return;
+      }
+
+      const triggerOffset = Math.min(420, Math.max(200, window.innerHeight * 0.45));
+      let current = "";
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= triggerOffset) {
+          current = `#${id}`;
+        }
+      }
+
+      setActiveSection(current);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection, { passive: true });
+    window.addEventListener("hashchange", updateActiveSection);
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+      window.removeEventListener("hashchange", updateActiveSection);
+    };
   }, []);
 
   // Lock body scroll when mobile menu is open
@@ -122,7 +145,7 @@ export default function Navbar() {
       animate="visible"
       className={`fixed z-[1000] transition-all duration-500 flex justify-between items-center left-1/2 -translate-x-1/2 ${
         scrolled
-          ? "top-3 md:top-5 w-[92%] max-w-[960px] py-2.5 md:py-3 px-6 md:px-8 rounded-full bg-white/10 dark:bg-[#0a0a0a]/50 backdrop-blur-[24px] backdrop-saturate-[180%] border border-white/20 dark:border-[rgba(255,255,255,0.08)] shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
+          ? "top-3 md:top-5 w-[94%] max-w-[1060px] py-2.5 md:py-3 px-6 md:px-7 rounded-full bg-white/80 dark:bg-[#0b0f19]/80 backdrop-blur-[24px] backdrop-saturate-[180%] border border-[var(--border-color)] shadow-[0_8px_32px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.35)]"
           : "top-0 w-full py-5 px-[5%] bg-transparent border-transparent"
       }`}
     >
@@ -144,12 +167,13 @@ export default function Navbar() {
         initial="hidden"
         animate="visible"
       >
-        <ul className="flex items-center gap-[1.1rem] lg:gap-[1.75rem]">
+        <ul className="flex items-center gap-[1rem] lg:gap-[1.35rem]">
           {navLinks.map((link) => (
             <motion.li key={link.href} variants={linkItemVariants}>
               <a
                 href={link.href}
-                className="relative text-[0.8rem] tracking-[1px] lg:text-[0.9rem] lg:tracking-[1.5px] font-[500] uppercase py-1 transition-colors duration-300 group"
+                onClick={() => setActiveSection(link.href)}
+                className="relative text-[0.78rem] tracking-[0.8px] lg:text-[0.82rem] lg:tracking-[1.1px] font-[600] uppercase py-1 whitespace-nowrap transition-colors duration-300 group"
                 style={{
                   color:
                     activeSection === link.href
@@ -159,38 +183,18 @@ export default function Navbar() {
               >
                 {link.label}
 
-                {/* Hover underline */}
+                {/* Active & hover underline */}
                 <span
-                  className="absolute bottom-[-2px] left-0 h-[2px] bg-[image:var(--accent-gradient)] transition-all duration-300 ease-out"
-                  style={{
-                    width: activeSection === link.href ? "100%" : "0%",
-                  }}
+                  className={`absolute bottom-[-2px] left-0 h-[2px] bg-[image:var(--accent-gradient)] transition-all duration-300 ease-out ${
+                    activeSection === link.href
+                      ? "w-full opacity-100"
+                      : "w-0 opacity-0 group-hover:w-full group-hover:opacity-100"
+                  }`}
                 />
-
-                {/* Animated active indicator */}
-                {activeSection === link.href && (
-                  <motion.span
-                    layoutId="activeNavIndicator"
-                    className="absolute bottom-[-2px] left-0 w-full h-[2px] bg-[image:var(--accent-gradient)]"
-                    transition={{
-                      type: "spring",
-                      stiffness: 380,
-                      damping: 30,
-                    }}
-                  />
-                )}
-
-                {/* Hover glow */}
-                <span className="absolute bottom-[-2px] left-0 w-0 h-[2px] bg-[image:var(--accent-gradient)] transition-all duration-300 group-hover:w-full" />
               </a>
             </motion.li>
           ))}
         </ul>
-
-        {/* Buy Me a Coffee (Razorpay) */}
-        <motion.div variants={linkItemVariants}>
-          <CoffeeButton variant="desktop" />
-        </motion.div>
 
         {/* Desktop Theme Toggle */}
         {mounted && (
@@ -231,8 +235,7 @@ export default function Navbar() {
       </motion.div>
 
       {/* Mobile: Theme Toggle + Hamburger */}
-      <div className="flex items-center gap-5 md:hidden z-[1001]">
-        <CoffeeButton variant="mobile" onOpen={() => setMenuOpen(false)} />
+      <div className="flex items-center gap-4 md:hidden z-[1001]">
         {mounted && (
           <motion.button
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -340,7 +343,10 @@ export default function Navbar() {
                   <motion.li key={link.href} variants={mobileLinkItemVariants}>
                     <a
                       href={link.href}
-                      onClick={() => setMenuOpen(false)}
+                      onClick={() => {
+                        setActiveSection(link.href);
+                        setMenuOpen(false);
+                      }}
                       className="relative text-[1.1rem] font-[600] uppercase tracking-[2px] transition-colors duration-300"
                       style={{
                         color:

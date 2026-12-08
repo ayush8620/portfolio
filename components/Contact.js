@@ -2,29 +2,41 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Mail, Phone, MapPin, Send, Loader2, CheckCircle, XCircle } from "lucide-react";
+import { Mail, MapPin, Send, Loader2, CheckCircle, XCircle } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 const contactInfo = [
   {
     icon: Mail,
     title: "Email",
-    value: "contact@ayushyadav.dev",
-    link: "mailto:contact@ayushyadav.dev",
-    linkText: "Say Hello",
-  },
-  {
-    icon: Phone,
-    title: "Phone",
-    value: "N/A (Prefer Email)",
-    link: null,
-    linkText: null,
+    value: "yadavaayush8484@gmail.com",
+    link: "mailto:yadavaayush8484@gmail.com",
+    linkText: "Send an email",
+    external: false,
   },
   {
     icon: MapPin,
     title: "Location",
-    value: "Allahabad, India",
+    value: "Prayagraj, India",
     link: null,
     linkText: null,
+    external: false,
+  },
+  {
+    icon: FaGithub,
+    title: "GitHub",
+    value: "github.com/ayush8620",
+    link: "https://github.com/ayush8620",
+    linkText: "View repositories",
+    external: true,
+  },
+  {
+    icon: FaLinkedin,
+    title: "LinkedIn",
+    value: "linkedin.com/in/ayush-yadav-6a0525320",
+    link: "https://www.linkedin.com/in/ayush-yadav-6a0525320/",
+    linkText: "Connect on LinkedIn",
+    external: true,
   },
 ];
 
@@ -108,15 +120,15 @@ export default function Contact() {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="inline-block px-[1rem] py-[0.35rem] rounded-full text-[0.75rem] font-[700] uppercase tracking-[0.15em] mb-[1rem] bg-[rgba(59,130,246,0.1)] text-[var(--accent-primary)] border border-[rgba(59,130,246,0.2)]"
+            className="inline-block px-[1rem] py-[0.35rem] rounded-full text-[0.75rem] font-[700] uppercase tracking-[0.15em] mb-[1rem] bg-[var(--glass-bg)] text-[var(--accent-text)] border border-[var(--border-color)]"
           >
             Contact
           </motion.span>
           <h2 className="text-[2.5rem] md:text-[3rem] font-[800] mb-[1rem] leading-tight">
             <span className="text-gradient">Get In Touch</span>
           </h2>
-          <p className="text-[var(--text-secondary)] text-[1.05rem] md:text-[1.15rem] max-w-[550px] mx-auto leading-relaxed">
-            Interested in working together or have a question? Feel free to reach out — I&apos;d love to hear from you.
+          <p className="text-[var(--text-secondary)] text-[1.05rem] md:text-[1.1rem] max-w-[560px] mx-auto leading-relaxed">
+            Open to full-stack internships, software engineering roles, and technical collaborations.
           </p>
         </motion.div>
 
@@ -154,7 +166,9 @@ export default function Contact() {
                     {info.link && (
                       <a
                         href={info.link}
-                        className="inline-block mt-[0.4rem] text-[var(--accent-primary)] font-[600] text-[0.85rem] hover:text-[var(--accent-secondary)] transition-colors duration-300 relative after:content-[''] after:absolute after:bottom-[-2px] after:left-0 after:w-0 after:h-[1.5px] after:bg-[var(--accent-secondary)] after:transition-all after:duration-300 hover:after:w-full"
+                        target={info.external ? "_blank" : undefined}
+                        rel={info.external ? "noopener noreferrer" : undefined}
+                        className="inline-block mt-[0.4rem] text-[var(--accent-text)] font-[600] text-[0.85rem] hover:underline transition-colors duration-300"
                       >
                         {info.linkText} →
                       </a>
@@ -163,18 +177,6 @@ export default function Contact() {
                 </motion.div>
               );
             })}
-
-            {/* Decorative element */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={isInView ? { opacity: 1 } : {}}
-              transition={{ delay: 0.8, duration: 0.6 }}
-              className="hidden lg:block mt-[0.5rem] p-[1.5rem] rounded-[14px] border border-dashed border-[var(--border-color)] text-center"
-            >
-              <p className="text-[var(--text-secondary)] text-[0.85rem] opacity-70">
-                💡 I typically respond within 24 hours
-              </p>
-            </motion.div>
           </motion.div>
 
           {/* Contact Form - Slide from Right */}
@@ -209,7 +211,7 @@ export default function Contact() {
                       onBlur={() => setFocusedField(null)}
                       placeholder="John Doe"
                       required
-                      className="w-full bg-[rgba(0,0,0,0.03)] dark:bg-[rgba(255,255,255,0.03)] border border-[var(--border-color)] p-[0.9rem] px-[1.1rem] rounded-[10px] text-[var(--text-primary)] outline-none transition-all duration-300 focus:border-[var(--accent-primary)] focus:shadow-[0_0_0_3px_rgba(59,130,246,0.12),0_0_20px_rgba(59,130,246,0.06)] placeholder:text-[var(--text-secondary)] placeholder:opacity-40 text-[0.95rem]"
+                      className="w-full bg-[rgba(0,0,0,0.03)] dark:bg-[rgba(255,255,255,0.03)] border border-[var(--border-color)] p-[0.9rem] px-[1.1rem] rounded-[10px] text-[var(--text-primary)] outline-none transition-all duration-300 focus:border-[var(--accent-primary)] focus:shadow-[0_0_0_3px_rgba(59,130,246,0.12),0_0_20px_rgba(59,130,246,0.06)] placeholder:text-[var(--text-secondary)] placeholder:opacity-75 text-[0.95rem]"
                     />
                   </motion.div>
                 </div>
@@ -234,7 +236,7 @@ export default function Contact() {
                       onBlur={() => setFocusedField(null)}
                       placeholder="john@example.com"
                       required
-                      className="w-full bg-[rgba(0,0,0,0.03)] dark:bg-[rgba(255,255,255,0.03)] border border-[var(--border-color)] p-[0.9rem] px-[1.1rem] rounded-[10px] text-[var(--text-primary)] outline-none transition-all duration-300 focus:border-[var(--accent-primary)] focus:shadow-[0_0_0_3px_rgba(59,130,246,0.12),0_0_20px_rgba(59,130,246,0.06)] placeholder:text-[var(--text-secondary)] placeholder:opacity-40 text-[0.95rem]"
+                      className="w-full bg-[rgba(0,0,0,0.03)] dark:bg-[rgba(255,255,255,0.03)] border border-[var(--border-color)] p-[0.9rem] px-[1.1rem] rounded-[10px] text-[var(--text-primary)] outline-none transition-all duration-300 focus:border-[var(--accent-primary)] focus:shadow-[0_0_0_3px_rgba(59,130,246,0.12),0_0_20px_rgba(59,130,246,0.06)] placeholder:text-[var(--text-secondary)] placeholder:opacity-75 text-[0.95rem]"
                     />
                   </motion.div>
                 </div>
@@ -259,7 +261,7 @@ export default function Contact() {
                       onBlur={() => setFocusedField(null)}
                       placeholder="How can I help you?"
                       required
-                      className="w-full bg-[rgba(0,0,0,0.03)] dark:bg-[rgba(255,255,255,0.03)] border border-[var(--border-color)] p-[0.9rem] px-[1.1rem] rounded-[10px] text-[var(--text-primary)] outline-none transition-all duration-300 focus:border-[var(--accent-primary)] focus:shadow-[0_0_0_3px_rgba(59,130,246,0.12),0_0_20px_rgba(59,130,246,0.06)] placeholder:text-[var(--text-secondary)] placeholder:opacity-40 resize-y min-h-[130px] text-[0.95rem]"
+                      className="w-full bg-[rgba(0,0,0,0.03)] dark:bg-[rgba(255,255,255,0.03)] border border-[var(--border-color)] p-[0.9rem] px-[1.1rem] rounded-[10px] text-[var(--text-primary)] outline-none transition-all duration-300 focus:border-[var(--accent-primary)] focus:shadow-[0_0_0_3px_rgba(59,130,246,0.12),0_0_20px_rgba(59,130,246,0.06)] placeholder:text-[var(--text-secondary)] placeholder:opacity-75 resize-y min-h-[130px] text-[0.95rem]"
                     />
                   </motion.div>
                 </div>

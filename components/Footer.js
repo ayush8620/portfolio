@@ -14,7 +14,7 @@ const socialLinks = [
   },
   {
     icon: FaLinkedin,
-    href: "https://www.linkedin.com/in/ayush-yadav-6a0525320",
+    href: "https://www.linkedin.com/in/ayush-yadav-6a0525320/",
     label: "LinkedIn",
     hoverColor: "hover:text-[#0A66C2] hover:shadow-[0_0_20px_rgba(10,102,194,0.25)]",
     hoverBg: "hover:bg-[rgba(10,102,194,0.1)]",
@@ -30,9 +30,11 @@ const socialLinks = [
 
 const navLinks = [
   { label: "Home", href: "#hero" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
+  { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
+  { label: "Open Source", href: "#open-source" },
+  { label: "Skills", href: "#skills" },
+  { label: "Certificates", href: "#certificates" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -80,7 +82,7 @@ export default function Footer() {
                 <span className="text-gradient">Ayush Yadav</span>
               </h2>
               <p className="text-[var(--text-secondary)] text-[0.95rem] md:text-[1rem] font-[400]">
-                Full Stack Developer | Cybersecurity Enthusiast
+                Full Stack Developer · Prayagraj, India
               </p>
             </motion.div>
 
@@ -134,15 +136,15 @@ export default function Footer() {
             variants={itemVariants}
             className="flex flex-col sm:flex-row items-center justify-between gap-[0.75rem] text-[var(--text-secondary)] text-[0.8rem]"
           >
-            <p className="opacity-70">
+            <p>
               &copy; {new Date().getFullYear()} Ayush Yadav. All rights reserved.
             </p>
-            <p className="opacity-70 flex items-center gap-[0.4rem]">
+            <p className="flex items-center gap-[0.4rem]">
               Built with
               <span className="inline-flex items-center gap-[0.25rem]">
                 <Heart className="w-[12px] h-[12px] text-red-500 fill-red-500" />
               </span>
-              using Next.js & Tailwind CSS
+              using Next.js &amp; Tailwind CSS
             </p>
           </motion.div>
         </motion.div>
